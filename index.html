@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campaign URL Builder and Validator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">Campaign tools</p>
+      <h1>Campaign URL Builder and Validator</h1>
+      <p>Build an encoded campaign URL and check common partner tracking standards.</p>
+    </header>
+
+    <section class="tool-layout" aria-label="Campaign URL builder">
+      <form id="urlForm" class="builder-form" novalidate>
+        <div class="field field-wide">
+          <label for="baseUrl">Base URL <span aria-hidden="true">*</span></label>
+          <input id="baseUrl" name="baseUrl" type="url" placeholder="https://example.com/landing-page">
+          <p id="baseUrlError" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="utmSource">utm_source <span aria-hidden="true">*</span></label>
+          <input id="utmSource" name="utmSource" type="text" placeholder="google">
+          <p id="utmSourceError" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="utmMedium">utm_medium <span aria-hidden="true">*</span></label>
+          <input id="utmMedium" name="utmMedium" type="text" placeholder="cpc">
+          <p id="utmMediumError" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <div class="field field-wide">
+          <label for="utmCampaign">utm_campaign <span aria-hidden="true">*</span></label>
+          <input id="utmCampaign" name="utmCampaign" type="text" placeholder="summer_launch">
+          <p id="utmCampaignError" class="error-message" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="utmTerm">utm_term <span class="optional">Optional</span></label>
+          <input id="utmTerm" name="utmTerm" type="text" placeholder="running_shoes">
+        </div>
+
+        <div class="field">
+          <label for="utmContent">utm_content <span class="optional">Optional</span></label>
+          <input id="utmContent" name="utmContent" type="text" placeholder="blue_banner">
+        </div>
+
+        <button class="primary-button field-wide" type="submit">Generate URL</button>
+      </form>
+
+      <div class="results-column">
+        <section id="warningsArea" class="warnings-panel" aria-labelledby="warningsTitle" hidden>
+          <h2 id="warningsTitle">Partner Tracking Warnings</h2>
+          <p>These suggestions do not prevent URL generation.</p>
+          <ul id="warningsList"></ul>
+        </section>
+
+        <section class="result-panel" aria-labelledby="resultTitle">
+          <h2 id="resultTitle">Generated URL</h2>
+          <p id="emptyState" class="empty-state">Complete the required fields and generate a URL.</p>
+          <a id="generatedUrl" class="generated-url" target="_blank" rel="noopener noreferrer"></a>
+          <div class="copy-row">
+            <button id="copyButton" class="secondary-button" type="button" disabled>Copy URL</button>
+            <p id="copyMessage" class="copy-message" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="notes-section" aria-labelledby="notesTitle">
+      <h2 id="notesTitle">Implementation Notes</h2>
+      <div class="notes-grid">
+        <article>
+          <h3>What UTM parameters do</h3>
+          <p>UTM parameters label campaign traffic so analytics tools can identify its source, channel, and campaign.</p>
+        </article>
+        <article>
+          <h3>Why naming consistency matters</h3>
+          <p>Consistent lowercase names and separators help prevent the same campaign from appearing as several different report entries.</p>
+        </article>
+        <article>
+          <h3>Why standards checks help</h3>
+          <p>Missing or malformed values can reduce attribution quality and make partner implementation problems harder to diagnose.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
